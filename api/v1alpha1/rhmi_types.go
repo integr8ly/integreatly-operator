@@ -67,7 +67,7 @@ var (
 	VersionCloudResources ProductVersion = "1.1.8"
 	VersionRHSSO          ProductVersion = "7.6"
 	VersionRHSSOUser      ProductVersion = "7.6"
-	VersionMarin3r        ProductVersion = "0.13.4"
+	VersionMarin3r        ProductVersion = "0.13.5"
 	VersionGrafana        ProductVersion = "9.8.0"
 
 	PreflightInProgress PreflightStatus = ""
@@ -79,7 +79,7 @@ var (
 	OperatorVersionRHSSOUser      OperatorVersion = "7.6.13-5"
 	OperatorVersionCloudResources OperatorVersion = "1.1.8"
 	OperatorVersion3Scale         OperatorVersion = "0.13.4"
-	OperatorVersionMarin3r        OperatorVersion = "0.13.4"
+	OperatorVersionMarin3r        OperatorVersion = "0.13.5"
 
 	// Event reasons to be used when emitting events
 	EventProcessingError       = "ProcessingError"
