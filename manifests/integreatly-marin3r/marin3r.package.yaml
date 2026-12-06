@@ -1,5 +1,5 @@
 channels:
-  - currentCSV: marin3r.v0.13.4
+  - currentCSV: marin3r.v0.13.5
     name: rhmi
 defaultChannel: rhmi
 packageName: rhmi-marin3r

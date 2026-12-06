@@ -66,8 +66,8 @@ metadata:
         "cloud-resource-operator.v1.1.8": {
           "cloud-resources.v1.1.8": "quay.io/integreatly/cloud-resource-operator:v1.1.8"
         },
-        "marin3r.v0.13.4": {
-          "marin3r.v0.13.4": "quay.io/3scale-sre/marin3r:v0.13.4"
+        "marin3r.v0.13.5": {
+          "marin3r.v0.13.5": "quay.io/3scale-sre/marin3r:v0.13.5"
         },
         "rhsso-operator.18.0.x": {
           "rhsso-operator.7.6.13-opr-001": "registry.redhat.io/rh-sso-7/sso7-rhel8-operator@sha256:1f2f43f41a5b52423a3797b530356938ed131a208a36d82581da7f23cfc42662",
