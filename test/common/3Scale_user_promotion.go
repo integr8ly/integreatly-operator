@@ -299,6 +299,22 @@ func h07OnIDPLoginForm(browser *brow.Browser) bool {
 	return err == nil
 }
 
+// h07OnThreeScaleLanding is true when IDP selection (or an existing session) already
+// reached the 3scale dashboard/onboarding page — same URL check as isUserAuthenticated.
+func h07OnThreeScaleLanding(browser *brow.Browser) bool {
+	if browser.Url() == nil {
+		return false
+	}
+	uri := browser.Url().RequestURI()
+	return strings.Contains(uri, threeScaleDashboardURI) || strings.Contains(uri, threeScaleOnboardingURI)
+}
+
+// h07IDPSelectDone is true when IDP selection can stop: either the Keycloak login
+// form is present, or navigation already completed login to 3scale.
+func h07IDPSelectDone(browser *brow.Browser) bool {
+	return h07OnIDPLoginForm(browser) || h07OnThreeScaleLanding(browser)
+}
+
 func h07FindLoginForm(browser *brow.Browser) (brow.Submittable, error) {
 	selectors := []string{
 		"#kc-form-login",
@@ -321,8 +337,10 @@ func h07FindLoginForm(browser *brow.Browser) (brow.Submittable, error) {
 }
 
 // selectIDPForH07 hardens IDP selection for OCP 4.22+ without changing shared helpers.
+// Success means either the Keycloak login form is ready, or navigation already landed on 3scale
+// (existing IDP session) so the caller can treat the user as authenticated.
 func selectIDPForH07(browser *brow.Browser, idp string) error {
-	if h07OnIDPLoginForm(browser) {
+	if h07IDPSelectDone(browser) {
 		return nil
 	}
 
@@ -341,7 +359,7 @@ func selectIDPForH07(browser *brow.Browser, idp string) error {
 	var clickErr error
 	for _, sel := range idpSelectors {
 		if clickErr = browser.Click(sel); clickErr == nil {
-			if h07OnIDPLoginForm(browser) {
+			if h07IDPSelectDone(browser) {
 				return nil
 			}
 			if browser.Url() != nil && strings.Contains(browser.Url().Path, "/login") {
@@ -351,7 +369,7 @@ func selectIDPForH07(browser *brow.Browser, idp string) error {
 	}
 
 	if openErr := resources.OpenIDPLinkByScanningAnchors(browser, idp); openErr == nil {
-		if h07OnIDPLoginForm(browser) {
+		if h07IDPSelectDone(browser) {
 			return nil
 		}
 	} else if clickErr == nil {
@@ -359,7 +377,7 @@ func selectIDPForH07(browser *brow.Browser, idp string) error {
 	}
 
 	if navErr := navigateAuthorizeWithIDPForH07(browser, idp); navErr == nil {
-		if h07OnIDPLoginForm(browser) {
+		if h07IDPSelectDone(browser) {
 			return nil
 		}
 		if browser.Url() != nil && strings.Contains(browser.Url().Path, "/realms/"+idp+"/") {
@@ -372,6 +390,9 @@ func selectIDPForH07(browser *brow.Browser, idp string) error {
 	}
 
 	if browser.Url() != nil && strings.Contains(browser.Url().Path, "/realms/"+idp+"/") {
+		return nil
+	}
+	if h07OnThreeScaleLanding(browser) {
 		return nil
 	}
 	if clickErr == nil {
@@ -413,6 +434,10 @@ func submitOpenshiftLoginForH07(browser *brow.Browser, username, password, idp s
 	if err := selectIDPForH07(browser, idp); err != nil {
 		return err
 	}
+	// Existing IDP session can land on 3scale with no login form to submit.
+	if h07OnThreeScaleLanding(browser) {
+		return nil
+	}
 
 	loginForm, err := h07FindLoginForm(browser)
 	if err != nil && browser.Url() != nil {
@@ -421,6 +446,9 @@ func submitOpenshiftLoginForH07(browser *brow.Browser, username, password, idp s
 	}
 	if err != nil {
 		if selErr := selectIDPForH07(browser, idp); selErr == nil {
+			if h07OnThreeScaleLanding(browser) {
+				return nil
+			}
 			loginForm, err = h07FindLoginForm(browser)
 		}
 	}
