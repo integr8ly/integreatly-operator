@@ -82,13 +82,13 @@ metadata:
           "3scale-openshift-service-mesh": "registry.redhat.io/openshift-service-mesh/proxyv2-rhel9:2.6.17-1781604724"
         },
         "limitador": {
-          "marin3r-limitador": "registry.redhat.io/rhcl-1/limitador-rhel9@sha256:793a38ce1b5690b99bc20fb7fca3304727d5fb21fcf440ab88f3e7af5778a751"
+          "marin3r-limitador": "registry.redhat.io/rhcl-1/limitador-rhel9@sha256:c9f04fd13d6469e56051f61071ac8c1a6376f36a66c9c460ab9c9933e4e66d54"
         },
         "grafana": {
-          "grafana": "registry.redhat.io/rhel9/grafana:9.8-1790172953"
+          "grafana": "registry.redhat.io/rhel9/grafana:9.8-1794220457"
         },
         "grafana-ose-oauth-proxy": {
-          "grafana-ose-oauth-proxy": "registry.redhat.io/openshift4/ose-oauth-proxy-rhel9:v4.16.0-202609140237.p2.gd17d717.assembly.stream.el9"
+          "grafana-ose-oauth-proxy": "registry.redhat.io/openshift4/ose-oauth-proxy-rhel9:v4.16.0-202611200935.p2.gf2ee9f6.assembly.stream.el9"
         }
       }
     serviceAffecting: "false"
