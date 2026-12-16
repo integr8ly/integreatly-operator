@@ -36,7 +36,7 @@ const (
 	multitenantDescriptorValue    = "per-mt-limit"
 	RateLimitingConfigMapName     = "ratelimit-config"
 	RateLimitingConfigMapDataName = "apicast-ratelimiting.yaml"
-	rateLimitImage                = "registry.redhat.io/rhcl-1/limitador-rhel9@sha256:793a38ce1b5690b99bc20fb7fca3304727d5fb21fcf440ab88f3e7af5778a751"
+	rateLimitImage                = "registry.redhat.io/rhcl-1/limitador-rhel9@sha256:c9f04fd13d6469e56051f61071ac8c1a6376f36a66c9c460ab9c9933e4e66d54"
 )
 
 type RateLimitServiceReconciler struct {
