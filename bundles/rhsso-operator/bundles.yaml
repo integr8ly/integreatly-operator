@@ -109,3 +109,9 @@ bundles:
       image: registry.redhat.io/rh-sso-7/sso7-rhel8-operator-bundle:7.6.12-17
     - name: rhsso-operator.v7.6.13-5
       image: registry.redhat.io/rh-sso-7/sso7-rhel8-operator-bundle:7.6.13-5
+    - name: rhsso-operator.v7.6.13-6
+      image: registry.redhat.io/rh-sso-7/sso7-rhel8-operator-bundle:7.6.13-6
+    - name: rhsso-operator.v7.6.14-2
+      image: registry.redhat.io/rh-sso-7/sso7-rhel8-operator-bundle:7.6.14-2
+    - name: rhsso-operator.v7.6.15-1
+      image: registry.redhat.io/rh-sso-7/sso7-rhel8-operator-bundle:7.6.15-1
