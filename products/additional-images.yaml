@@ -5,7 +5,7 @@
 
 ratelimit:
   - name: 3scale-openshift-service-mesh
-    url: "registry.redhat.io/openshift-service-mesh/proxyv2-rhel9:2.6.17-1781604724"
+    url: "registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9:1.26.8-1797249258"
 limitador:
   - name: marin3r-limitador
     url: "registry.redhat.io/rhcl-1/limitador-rhel9@sha256:c9f04fd13d6469e56051f61071ac8c1a6376f36a66c9c460ab9c9933e4e66d54"

@@ -19,7 +19,7 @@ import (
 )
 
 const (
-	EnvoyImage = "registry.redhat.io/openshift-service-mesh/proxyv2-rhel9:2.6.17-1781604724"
+	EnvoyImage = "registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9:1.26.8-1797249258"
 )
 
 type envoyProxyServer struct {
