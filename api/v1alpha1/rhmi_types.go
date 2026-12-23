@@ -75,8 +75,8 @@ var (
 	PreflightFail       PreflightStatus = "failed"
 
 	// Operator image tags
-	OperatorVersionRHSSO          OperatorVersion = "7.6.13-5"
-	OperatorVersionRHSSOUser      OperatorVersion = "7.6.13-5"
+	OperatorVersionRHSSO          OperatorVersion = "7.6.15-1"
+	OperatorVersionRHSSOUser      OperatorVersion = "7.6.15-1"
 	OperatorVersionCloudResources OperatorVersion = "1.1.8"
 	OperatorVersion3Scale         OperatorVersion = "0.13.4"
 	OperatorVersionMarin3r        OperatorVersion = "0.13.5"
