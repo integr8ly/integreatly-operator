@@ -22,6 +22,6 @@ presets:
   - unused
 
 run:
-  go: "1.25"
+  go: "1.26"
   modules-download-mode: readonly
   timeout: 5m
